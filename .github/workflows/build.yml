@@ -5,6 +5,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Tim file java
+        run: |
+          echo "Cac file java dang co:"
+          find . -name '*.java'
+          mkdir -p src/main/java/daclient
+          find . -name '*.java' -not -path './src/main/java/daclient/*' -exec cp -n {} src/main/java/daclient/ \;
+          for f in DaClient Lyrics ArmorViewer; do
+            test -f src/main/java/daclient/$f.java || { echo "THIEU FILE $f.java"; exit 1; }
+          done
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -17,5 +26,5 @@ jobs:
       - run: gradle build --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: DaClient-jar
+          name: DaClient-jar-moi
           path: build/libs/*.jar
